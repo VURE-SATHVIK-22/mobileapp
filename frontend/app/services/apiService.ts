@@ -1,6 +1,6 @@
 import axios from 'axios';
 import Constants from 'expo-constants';
-import NetInfo from '@react-native-netinfo/netinfo';
+import NetInfo from 'react-native-netinfo';
 import { Plantation } from '../store/slices/plantationSlice';
 
 const API_BASE_URL = Constants.expoConfig?.extra?.backendUrl || process.env.EXPO_PUBLIC_BACKEND_URL;
