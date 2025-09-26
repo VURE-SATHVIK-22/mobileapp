@@ -1,4 +1,4 @@
-import NetInfo from '@react-native-netinfo/netinfo';
+import NetInfo from 'react-native-netinfo';
 import { store } from '../store/store';
 import {
   setOnlineStatus,
