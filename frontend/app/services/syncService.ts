@@ -1,4 +1,4 @@
-import NetInfo from 'react-native-netinfo';
+// Simplified sync service for MVP - remove NetInfo for now
 import { store } from '../store/store';
 import {
   setOnlineStatus,
@@ -21,18 +21,18 @@ class SyncService {
   async initialize() {
     if (this.isInitialized) return;
 
-    // Monitor network status
-    NetInfo.addEventListener((state) => {
-      store.dispatch(setOnlineStatus(state.isConnected || false));
-      
-      if (state.isConnected) {
-        this.processQueue();
-      }
+    // For web, assume online status
+    store.dispatch(setOnlineStatus(navigator.onLine));
+    
+    // Listen to online/offline events on web
+    window.addEventListener('online', () => {
+      store.dispatch(setOnlineStatus(true));
+      this.processQueue();
     });
-
-    // Set initial network status
-    const initialState = await NetInfo.fetch();
-    store.dispatch(setOnlineStatus(initialState.isConnected || false));
+    
+    window.addEventListener('offline', () => {
+      store.dispatch(setOnlineStatus(false));
+    });
 
     // Start periodic sync (every 5 minutes)
     this.startPeriodicSync();
