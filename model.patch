@@ -1,0 +1,17 @@
+diff --git a/frontend/.env b/frontend/.env
+index 90905ae..8da3cf1 100644
+--- a/frontend/.env
++++ b/frontend/.env
+@@ -2,4 +2,9 @@ EXPO_TUNNEL_SUBDOMAIN=carbon-twin
+ EXPO_PACKAGER_HOSTNAME=https://carbon-twin.preview.emergentagent.com
+ EXPO_PUBLIC_BACKEND_URL=https://carbon-twin.preview.emergentagent.com
+ EXPO_USE_FAST_RESOLVER="1"
+-METRO_CACHE_ROOT=/app/frontend/.metro-cache
+\ No newline at end of file
++METRO_CACHE_ROOT=/app/frontend/.metro-cache
++
++# Blue Carbon Configuration
++EXPO_PUBLIC_RPC_MUMBAI=https://rpc-mumbai.maticvigil.com
++EXPO_PUBLIC_WALLETCONNECT_PROJECT_ID=placeholder_walletconnect_id
++EXPO_PUBLIC_VERIFY_API_URL=https://carbon-twin.preview.emergentagent.com/api/verify
+\ No newline at end of file
